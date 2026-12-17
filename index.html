@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>نظام استقطاب الكفاءات والتوظيف المتكامل (ATS 5.0) — مؤسسة الزيلعي للدواجن</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#043D24">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --green: #075C38; --green-dark: #043D24; --gold: #C9A43B; --gold-bright: #F7EC00;
+      --bg: #EEF3F0; --ink: #172B24; --muted: #64748B; --line: #D1E0D7;
+      --white: #FFFFFF; --pale: #E8F3EC; --danger: #B42318;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', Tahoma, Arial, sans-serif; }
+    body { background: linear-gradient(180deg, #E8F2EC 0%, #F4F7F5 100%); color: var(--ink); padding: clamp(8px, 2vw, 18px); line-height: 1.6; min-height: 100vh; }
+
+    /* مؤشر التحميل والدوران العالمي (Global Loading Overlay) */
+    #globalLoader {
+      position: fixed; inset: 0; background: rgba(4, 61, 36, 0.78);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; color: #FFFFFF; font-weight: 800; font-size: 1.1rem; gap: 14px;
+    }
+    #globalLoader.show { display: flex !important; }
+    .spinner {
+      width: 58px; height: 58px; border: 6px solid rgba(255,255,255,0.25);
+      border-top: 6px solid var(--gold-bright); border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .container { max-width: 1280px; margin: 0 auto; background: var(--white); border-radius: 20px; box-shadow: 0 18px 45px rgba(7, 92, 56, 0.14); overflow: hidden; border: 1px solid var(--line); }
+
+    /* الترويسة الرسمية بالشعار الدائري الكامل */
+    .header { background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); color: #FFFFFF; padding: 20px 18px 16px; text-align: center; border-bottom: 6px solid var(--gold); position: relative; }
+    .logo-frame { width: 108px; height: 108px; margin: 0 auto 8px; background: #FFFFFF; border-radius: 50%; padding: 5px; border: 3px solid var(--gold-bright); box-shadow: 0 8px 20px rgba(0,0,0,0.28); display: flex; align-items: center; justify-content: center; }
+    .logo-frame svg { width: 100%; height: 100%; }
+    .header h1 { font-size: clamp(1.15rem, 2.4vw, 1.45rem); font-weight: 900; }
+    .header h2 { font-size: clamp(0.9rem, 1.8vw, 1.05rem); font-weight: 800; color: var(--gold-bright); }
+    .header p { font-size: 0.8rem; color: #D8EFE1; font-weight: 600; }
+    .f1-btn { position: absolute; left: 16px; top: 16px; background: var(--gold); color: var(--green-dark); border: none; padding: 7px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.82rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+    /* صندوق الدخول الأنيق */
+    .login-section { padding: 26px 18px; }
+    .login-box { max-width: 470px; margin: 8px auto; padding: 24px; background: #FAFDFB; border: 1.5px solid var(--line); border-radius: 18px; box-shadow: 0 8px 24px rgba(7,92,56,0.06); }
+    .section-title { font-size: 1.04rem; font-weight: 800; color: var(--green); margin-bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; }
+
+    .field { display: grid; gap: 4px; margin-bottom: 11px; }
+    .field label { font-size: 0.84rem; font-weight: 700; color: var(--green); }
+    .field label span { color: var(--danger); }
+    input, select, textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 11px; background: #fff; color: var(--ink); font-size: 0.87rem; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(7,92,56,0.16); }
+    input[readonly] { background: #F1F5F9; font-weight: 700; }
+
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { padding-left: 42px; }
+    .eye-btn { position: absolute; left: 6px; background: transparent !important; border: none !important; color: var(--muted); padding: 6px 8px; font-size: 1rem; cursor: pointer; }
+
+    .btn { cursor: pointer; border: 0; border-radius: 10px; padding: 9px 15px; background: var(--green); color: var(--gold-bright); border-bottom: 3px solid var(--gold); font-weight: 800; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; text-decoration: none; }
+    .btn:hover { background: var(--green-dark); }
+    .btn.secondary { background: #FFFFFF; color: var(--green); border: 1.5px solid var(--line); border-bottom: 2px solid var(--line); }
+    .btn.secondary:hover { background: var(--pale); }
+    .btn.danger { background: #DC2626; color: #fff; border-bottom-color: #991B1B; }
+    .btn.wa { background: #16a34a; color: #fff; border-bottom-color: #15803d; }
+    .btn.gold { background: var(--gold); color: var(--green-dark); border-bottom-color: #a17f24; }
+    .btn-sm { padding: 5px 9px; font-size: 0.77rem; }
+    .btn-full { width: 100%; padding: 11px; font-size: 0.93rem; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .hidden { display: none !important; }
+
+    .manager-bar { background: var(--pale); border-bottom: 1.5px solid var(--line); padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-weight: 700; color: var(--green); font-size: 0.86rem; }
+    .role-pill { background: var(--green); color: var(--gold-bright); padding: 2px 10px; border-radius: 14px; font-size: 0.74rem; font-weight: 800; }
+
+    .tabs { display: flex; flex-wrap: wrap; background: #F8FAFC; border-bottom: 2px solid var(--line); }
+    .tab-btn { flex: 1; min-width: 125px; padding: 11px 6px; border: none; background: transparent; color: var(--muted); cursor: pointer; font-weight: 800; font-size: 0.8rem; border-bottom: 3px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .tab-btn.active { background: #FFFFFF; color: var(--green); border-bottom: 3px solid var(--gold); }
+
+    .app-body { padding: 20px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi-card { background: #FFFFFF; border: 1.5px solid var(--line); border-right: 5px solid var(--green); padding: 14px; border-radius: 14px; }
+    .kpi-card.gold { border-right-color: var(--gold); }
+    .kpi-card h3 { font-size: 1.5rem; color: var(--green); font-weight: 900; }
+    .kpi-card p { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+
+    .card { background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+    .card h3 { color: var(--green); font-size: 1rem; margin-bottom: 14px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .sub-heading { background: var(--pale); color: var(--green); padding: 7px 12px; border-radius: 8px; font-weight: 800; font-size: 0.86rem; margin: 14px 0 10px; border-right: 4px solid var(--green); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 12px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; background: #F8FAFC; border: 1.5px solid var(--line); padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .chip input { width: auto; margin: 0; accent-color: var(--green); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 840px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: right; vertical-align: top; }
+    th { background: var(--green); color: #FFFFFF; font-weight: 700; }
+    tr:nth-child(even) { background: #FAFDFB; }
+
+    .badge { padding: 3px 9px; border-radius: 12px; font-size: 0.73rem; font-weight: 800; display: inline-block; background: #e2e8f0; }
+    .Top_Match, .Open, .Active, .Hired { background: #dcfce7; color: #166534; }
+    .Qualified { background: #dbeafe; color: #1e40af; }
+    .Pending_HR_Approval, .Pending_Dept_Approval, .Pending_GM_Approval { background: #fef3c7; color: #92400e; }
+    .Rejected, .Suspended { background: #fee2e2; color: #991b1b; }
+
+    .alert { padding: 11px 14px; border-radius: 10px; margin-bottom: 14px; display: none; font-weight: 700; font-size: 0.87rem; text-align: center; }
+    .alert.success { background: var(--pale); color: var(--green); border: 1px solid var(--green); display: block; }
+    .alert.error { background: #FDECEA; color: var(--danger); border: 1px solid #F87171; display: block; }
+
+    .modal { position: fixed; inset: 0; background: rgba(4, 61, 36, 0.72); display: grid; place-items: center; padding: 16px; z-index: 40; }
+    .modal-card { width: min(650px, 100%); max-height: 90vh; overflow-y: auto; background: #FFFFFF; border-radius: 18px; padding: 22px; border-top: 5px solid var(--gold); }
+    .footer { text-align: center; padding: 12px; font-size: 0.8rem; font-weight: 700; color: var(--green); background: #FFFBEB; border-top: 2px solid var(--gold); }
+
+    #printArea { display: none; }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; padding: 0; }
+      .container, #globalLoader, .modal { display: none !important; }
+      #printArea { display: block !important; width: 100%; font-size: 12.5px; line-height: 1.75; color: #000; }
+      #printArea table { width: 100%; border-collapse: collapse; margin: 10px 0; min-width: 100%; }
+      #printArea th, #printArea td { border: 1px solid #000; padding: 6px 8px; text-align: right; }
+      #printArea th { background: #E8F3EC !important; color: #000 !important; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="globalLoader">
+  <div class="spinner"></div>
+  <div id="loaderText">جاري الحفظ وتنفيذ العملية، يرجى الانتظار...</div>
+</div>
+
+<div class="container">
+  <!-- الترويسة الرسمية بالشعار الدائري الكامل كما في التصميم السابق -->
+  <header class="header">
+    <button type="button" class="f1-btn" onclick="openHelpF1()"><i class="fa-solid fa-circle-question"></i> مساعدة (F1)</button>
+    <div class="logo-frame">
+      <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="topTextArc" d="M 42,155 A 118,118 0 1,1 278,155" />
+          <path id="bottomTextArc" d="M 35,165 A 125,125 0 0,0 285,165" />
+          <clipPath id="innerCircleClip"><circle cx="160" cy="160" r="95" /></clipPath>
+        </defs>
+        <circle cx="160" cy="160" r="158" fill="#FFFFFF" />
+        <path d="M 10,152 A 150,150 0 1,1 310,152 L 255,152 A 95,95 0 1,0 65,152 Z" fill="#F7EC00" stroke="#075C38" stroke-width="5.5" stroke-linejoin="round" />
+        <path d="M 10,168 A 150,150 0 0,0 310,168 L 255,168 A 95,95 0 0,1 65,168 Z" fill="#F7EC00" stroke="#075C38" stroke-width="5.5" stroke-linejoin="round" />
+        <g clip-path="url(#innerCircleClip)">
+          <circle cx="160" cy="160" r="95" fill="#FFFFFF" />
+          <path d="M 60,164 C 95,164 115,172 135,180 L 185,180 C 205,165 235,162 260,175 L 260,260 L 60,260 Z" fill="#075C38" />
+          <polygon points="106,256 125,174 195,174 214,256" fill="#FFFFFF" stroke="#075C38" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 102,80 L 178,80 L 178,94 L 136,138 L 178,138 L 178,125 L 154,125 L 154,113 L 178,113 L 178,86 L 190,86 L 190,94 L 204,99 L 204,154 L 190,154 L 190,138 L 106,138 L 148,94 L 102,94 Z" fill="#075C38" />
+          <polygon points="128,130 115,135 128,142" fill="#FFFFFF" stroke="#075C38" stroke-width="2.8" stroke-linejoin="round" />
+          <path d="M 154,108 C 134,108 124,122 129,138 C 122,152 126,186 156,194 C 184,200 212,184 214,158 C 216,144 226,136 223,131 C 219,129 211,140 202,143 C 193,146 181,143 179,132 C 178,118 168,108 154,108 Z" fill="#F7EC00" stroke="#075C38" stroke-width="3.2" stroke-linejoin="round" />
+          <path d="M 164,154 C 178,149 196,155 196,168 C 196,180 179,185 166,178 C 157,173 156,158 164,154 Z" fill="#075C38" />
+          <circle cx="147" cy="128" r="5.5" fill="#075C38" />
+        </g>
+        <text fill="#075C38" font-family="Cairo, Tahoma, sans-serif" font-size="25.5" font-weight="900"><textPath href="#topTextArc" startOffset="50%" text-anchor="middle">مؤسسة الزيلعي للدواجن</textPath></text>
+        <text fill="#075C38" font-family="Arial, sans-serif" font-size=">16.8" font-weight="900"><textPath href="#bottomTextArc" startOffset="50%" text-anchor="middle">AL-Zailai Corporation For Poultry</textPath></text>
+      </svg>
+    </div>
+    <h1>مجموعة عبده علي الزيلعي وشركاه</h1>
+    <h2>نظام استقطاب الكفاءات والتوظيف الإلكتروني المتكامل (ATS 5.0)</h2>
+    <p>مؤسسة الزيلعي للدواجن والشركات التابعة</p>
+  </header>
+
+  <div id="userHeaderInfo" class="manager-bar hidden">
+    <div><i class="fa-solid fa-user-tie"></i> <strong id="hdrUserName"></strong> <span id="hdrUserRole" class="role-pill"></span> <span id="hdrUserEntity"></span></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn secondary btn-sm" onclick="showPublicCareer()"><i class="fa-solid fa-file-signature"></i> فتح نموذج التقديم</button>
+      <button type="button" class="btn danger btn-sm" onclick="handleLogout()"><i class="fa-solid fa-power-off"></i> خروج</button>
+    </div>
+  </div>
+
+  <!-- شاشة تسجيل الدخول الأنيقة بالتصميم السابق -->
+  <div id="loginScreen" class="login-section">
+    <div class="login-box">
+      <div class="section-title"><i class="fa-solid fa-lock"></i> بوابة الدخول الموحدة (ATS 5.0)</div>
+      <div class="field">
+        <label>رقم الهاتف المعتمد <span>*</span></label>
+        <input id="loginPhone" type="tel" placeholder="مثال: 77XXXXXXX" onkeydown="if(event.key==='Enter'){event.preventDefault();checkPhoneStep();}">
+      </div>
+      <button id="btnCheckPhone" class="btn btn-full" onclick="checkPhoneStep()"><i class="fa-solid fa-arrow-left"></i> متابعة</button>
+
+      <div id="existingPassBox" class="hidden" style="margin-top:14px;">
+        <div style="background:var(--pale); color:var(--green); padding:8px 12px; border-radius:8px; font-size:0.88rem; font-weight:800; margin-bottom:12px;">
+          مرحباً الأستاذ/ <span id="welcomeName1"></span>
+        </div>
+        <div class="field">
+          <label>كلمة المرور <span>*</span></label>
+          <div class="pass-wrap">
+            <input id="loginPass" type="password" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter'){event.preventDefault();handleLogin();}">
+            <button type="button" class="eye-btn" tabindex="-1" onclick="togglePass('loginPass', this)"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn btn-full" onclick="handleLogin()"><i class="fa-solid fa-right-to-bracket"></i> دخول النظام</button>
+      </div>
+
+      <div id="firstTimePassBox" class="hidden" style="margin-top:14px; background:#FFFBEB; border:1.5px solid var(--gold); padding:14px; border-radius:12px;">
+        <div style="color:var(--green); font-size:0.88rem; font-weight:800; margin-bottom:10px;">
+          مرحباً الأستاذ/ <span id="welcomeName2"></span> — يرجى تعيين كلمة مرور (8 خانات فأكثر):
+        </div>
+        <div class="field"><label>كلمة المرور الجديدة <span>*</span></label>
+          <div class="pass-wrap"><input id="newPass1" type="password"><button type="button" class="eye-btn" tabindex="-1" onclick="togglePass('newPass1', this)"><i class="fa-solid fa-eye"></i></button></div>
+        </div>
+        <div class="field"><label>تأكيد كلمة المرور <span>*</span></label>
+          <div class="pass-wrap"><input id="newPass2" type="password"><button type="button" class="eye-btn" tabindex="-1" onclick="togglePass('newPass2', this)"><i class="fa-solid fa-eye"></i></button></div>
+        </div>
+        <button class="btn btn-full" onclick="handleFirstPass()"><i class="fa-solid fa-key"></i> حفظ وتفعيل الحساب</button>
+      </div>
+
+      <hr style="margin:18px 0; border:0; border-top:1px solid var(--line);">
+      <button class="btn secondary btn-full" onclick="showPublicCareer()"><i class="fa-solid fa-briefcase"></i> التقديم الإلكتروني على الوظائف الشاغرة</button>
+    </div>
+  </div>
+
+  <!-- شريط التبويبات الثمانية بالأيقونات الأصلية -->
+  <div id="mainTabs" class="tabs hidden">
+    <button id="tabBtnDash" class="tab-btn" onclick="showTab('dashboard', this)"><i class="fa-solid fa-gauge-high"></i> 1. لوحة المؤشرات</button>
+    <button id="tabBtnReq" class="tab-btn" onclick="showTab('requisitions', this)"><i class="fa-solid fa-bullhorn"></i> 2. طلبات التعيين</button>
+    <button id="tabBtnCand" class="tab-btn" onclick="showTab('candidates', this)"><i class="fa-solid fa-users"></i> 3. المرشحون واللجان</button>
+    <button id="tabBtnExam" class="tab-btn" onclick="showTab('exams', this)"><i class="fa-solid fa-laptop-code"></i> 4. الاختبارات (AI)</button>
+    <button id="tabBtnInt" class="tab-btn" onclick="showTab('interviews', this)"><i class="fa-solid fa-calendar-check"></i> 5. المقابلة (40/60)</button>
+    <button id="tabBtnOff" class="tab-btn" onclick="showTab('offers', this)"><i class="fa-solid fa-handshake"></i> 6. التسكين والنماذج</button>
+    <button id="tabBtnProb" class="tab-btn" onclick="showTab('probation', this)"><i class="fa-solid fa-clipboard-check"></i> 7. تقييم التجربة</button>
+    <button id="tabBtnAdmin" class="tab-btn" onclick="showTab('admin', this)"><i class="fa-solid fa-user-shield"></i> 8. الصلاحيات والرقابة</button>
+  </div>
+
+  <div class="app-body">
+    <div id="msgBox" class="alert"></div>
+<div id="offlineBar" style="display:none; background:#FFFBEB; border:1.5px solid #C9A43B; color:#043D24; padding:10px 14px; border-radius:10px; margin-bottom:12px; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-weight:700; font-size:0.86rem;">
+      <span><i class="fa-solid fa-wifi"></i> يوجد <strong id="offlineCount">0</strong> طلب/طلبات محفوظة محلياً بانتظار المزامنة مع Google Sheets.</span>
+      <button type="button" class="btn gold btn-sm" onclick="syncOfflineQueue()"><i class="fa-solid fa-rotate"></i> مزامنة الآن</button>
+    </div>
+    <!-- 1. لوحة المؤشرات -->
+    <div id="dashboard" class="section">
+      <div class="kpi-grid">
+        <div class="kpi-card"><h3 id="kpiReqs">0</h3><p>طلبات التعيين (الاحتياج)</p></div>
+        <div class="kpi-card gold"><h3 id="kpiApps">0</h3><p>إجمالي المتقدمين</p></div>
+        <div class="kpi-card"><h3 id="kpiHired">0</h3><p>تم اعتماد تعيينهم</p></div>
+      </div>
+      <div class="card">
+        <h3><i class="fa-solid fa-chart-line"></i> ملخص عمليات التوظيف — مجموعة عبده علي الزيلعي وشركاه</h3>
+        <p style="font-size:0.88rem; color:var(--muted);">استخدم التبويبات العلوية للانتقال بين مراحل التوظيف، أو اضغط <strong>F1</strong> في أي وقت لعرض شرح الشاشة الحالية.</p>
+      </div>
+    </div>
+
+    <!-- 2. طلبات تعيين الموظفين -->
+    <div id="requisitions" class="section">
+      <div id="createReqCard" class="card">
+        <h3><i class="fa-solid fa-file-circle-plus"></i> نموذج طلب تعيين موظف (حسب النموذج الرسمي المعتمد)</h3>
+        <form id="reqForm" onsubmit="handleCreateReq(event)">
+          <div class="form-grid">
+            <div class="field"><label>الشركة التابعة</label><select id="reqEntity"></select></div>
+            <div class="field"><label>الإدارة</label><input id="reqDept" required></div>
+            <div class="field"><label>القسم</label><input id="reqSection"></div>
+            <div class="field"><label>المسمى الوظيفي</label><input id="reqTitle" required></div>
+            <div class="field"><label>الدرجة الوظيفية</label><input id="reqGrade"></div>
+            <div class="field"><label>العدد المطلوب</label><input id="reqCount" type="number" value="1" min="1"></div>
+            <div class="field"><label>نوع الاحتياج</label>
+              <select id="reqType">
+                <option value="إحلال (بدل موظف)">إحلال (بدل موظف)</option>
+                <option value="توسع">توسع</option>
+              </select>
+            </div>
+            <div class="field"><label>نوع التوظيف</label>
+              <select id="reqEmpType"><option value="دائم">دائم</option><option value="مؤقت">مؤقت</option></select>
+            </div>
+            <div class="field"><label>مصدر التوظيف المقترح</label>
+              <select id="reqSource"><option value="توظيف جديد">توظيف جديد</option><option value="ترقية">ترقية</option><option value="نقل">نقل</option></select>
+            </div>
+            <div class="field"><label>اعتماد الوظيفة (يحدد مسار الاعتماد الآلي):</label>
+              <select id="reqBasis">
+                <option value="الوظيفة معتمدة في خطة (ربط) العمالة">معتمدة في خطة (ربط) العمالة (تعفى من المدير العام)</option>
+                <option value="الوظيفة معتمدة في الهيكل التنظيمي">معتمدة في الهيكل التنظيمي (تعفى من المدير العام)</option>
+                <option value="الوظيفة مستحدثة نظراً لاحتياج العمل">مستحدثة نظراً لاحتياج العمل (تتطلب اعتماد المدير العام)</option>
+              </select>
+            </div>
+            <div class="field"><label>الحد الأدنى لسنوات الخبرة التخصصية (في نفس المجال)</label><input id="reqMinExp" type="number" value="2" min="0"></div>
+            <div class="field"><label>التخصص العلمي المطلوب</label><input id="reqSpec" required></div>
+            <div class="field"><label>المهارات الأساسية (بفاصلة)</label><input id="reqSkills" required></div>
+            <div class="field"><label>التاريخ المطلوب لبدء العمل</label><input id="reqStartDate" type="date"></div>
+            <div id="maxSalaryWrap" class="field"><label>الحد الأقصى للراتب (يظهر للموارد البشرية فقط)</label><input id="reqMaxSalary" type="number"></div>
+          </div>
+
+          <div class="field">
+            <label>المؤهل المطلوب (يمكنك اختيار أكثر من مؤهل — مثال: بكالوريوس + دبلوم):</label>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="reqDegChk" value="ماجستير"> ماجستير</label>
+              <label class="chip"><input type="checkbox" name="reqDegChk" value="بكالوريوس" checked> بكالوريوس</label>
+              <label class="chip"><input type="checkbox" name="reqDegChk" value="دبلوم"> دبلوم</label>
+              <label class="chip"><input type="checkbox" name="reqDegChk" value="ثانوية عامة"> ثانوية عامة</label>
+            </div>
+          </div>
+          <div class="field"><label>مبررات طلب التعيين</label><textarea id="reqJustification" rows="2"></textarea></div>
+          <button type="submit" class="btn"><i class="fa-solid fa-paper-plane"></i> حفظ ورفع طلب التعيين</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-list-check"></i> سجل طلبات التعيين ومسار الاعتماد (إلكتروني أو طباعة ورقية A4)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الرقم</th><th>الوظيفة والإدارة</th><th>حالة الربط / الهيكل</th><th>المؤهلات</th><th>الحالة الحالية</th><th>الاعتماد والطباعة</th></tr></thead>
+            <tbody id="reqsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. المرشحون وتشكيل اللجان -->
+    <div id="candidates" class="section">
+      <div class="card">
+        <h3><i class="fa-solid fa-users"></i> قائمة المتقدمين وتشكيل لجان المقابلة</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الطلب</th><th>المرشح</th><th>المؤهل والخبرة</th><th>درجة الفرز</th><th>اللجنة</th><th>المرحلة</th><th>إجراءات</th></tr></thead>
+            <tbody id="appsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. الاختبارات الفنية -->
+    <div id="exams" class="section">
+      <div class="card">
+        <h3><i class="fa-solid fa-wand-magic-sparkles"></i> إنشاء اختبار فني (يدوياً أو عبر الذكاء الاصطناعي AI)</h3>
+        <form onsubmit="handleCreateExam(event)">
+          <div class="form-grid">
+            <div class="field"><label>الوظيفة الشاغرة</label><select id="exReqId"></select></div>
+            <div class="field"><label>عنوان الاختبار</label><input id="exTitle" required></div>
+            <div class="field"><label>المدة (دقيقة)</label><input id="exDur" type="number" value="20"></div>
+          </div>
+          <div style="display:flex; gap:8px; margin:10px 0;">
+            <button type="button" class="btn gold" onclick="handleAIGenerateExam()"><i class="fa-solid fa-wand-magic-sparkles"></i> توليد الأسئلة بالذكاء الاصطناعي (AI)</button>
+            <button type="button" class="btn secondary" onclick="addManualQuestionRow('mcq')"><i class="fa-solid fa-plus"></i> إضافة سؤال يدوي</button>
+          </div>
+          <div id="examQsContainer"></div>
+          <button type="submit" class="btn" style="margin-top:10px;"><i class="fa-solid fa-save"></i> حفظ واعتماد الاختبار</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 5. نموذج مقابلة توظيف الرسمي -->
+    <div id="interviews" class="section">
+      <div class="card">
+        <h3><i class="fa-solid fa-calendar-check"></i> نموذج مقابلة توظيف الرسمي (40 متطلبات أساسية + 60 جدارات وظيفية = 100)</h3>
+        <form onsubmit="handleOfficialScorecard(event)">
+          <div class="form-grid">
+            <div class="field"><label>اختر المرشح</label><select id="scAppId" required></select></div>
+            <div class="field"><label>المؤهل الدراسي (من 10)</label><input id="scEdu" type="number" min="0" max="10" required></div>
+            <div class="field"><label>الخبرة السابقة (من 10)</label><input id="scExp" type="number" min="0" max="10" required></div>
+            <div class="field"><label>المعارف والمعلومات (من 10)</label><input id="scKnow" type="number" min="0" max="10" required></div>
+            <div class="field"><label>ملاءمة عامة للوظيفة (من 10)</label><input id="scOther" type="number" min="0" max="10" required></div>
+            <div class="field"><label>مجموع الجدارات الوظيفية (من 60)</label><input id="scComp" type="number" min="0" max="60" required></div>
+            <div class="field"><label>التوصية بالتوظيف</label><select id="scRec"><option value="نعم">نعم (يوصى بالتعيين)</option><option value="لا">لا</option></select></div>
+            <div class="field"><label>ملاحظات المقابل</label><input id="scNotes"></div>
+          </div>
+          <button type="submit" class="btn"><i class="fa-solid fa-check-double"></i> حفظ تقييم المقابلة</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 6. التسكين المالي وطباعة الملف الوظيفي -->
+    <div id="offers" class="section">
+      <div class="card">
+        <h3><i class="fa-solid fa-handshake"></i> شاشة التسكين المالي وطباعة عقد العمل وأوراق التعيين الرسمية (12 نموذجاً)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المرشح</th><th>الوظيفة</th><th>الراتب الشامل</th><th>إدارة التسكين وطباعة النماذج</th></tr></thead>
+            <tbody id="offersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. تقييم فترة التجربة -->
+    <div id="probation" class="section">
+      <div class="card">
+        <h3><i class="fa-solid fa-clipboard-check"></i> نموذج تقييم الموظف خلال فترة التجربة (100 درجة)</h3>
+        <form onsubmit="handleSaveProbation(event)">
+          <div class="form-grid">
+            <div class="field"><label>اسم الموظف</label><input id="prName" required></div>
+            <div class="field"><label>الوظيفة</label><input id="prJob" required></div>
+            <div class="field"><label>الإدارة</label><input id="prDept" required></div>
+            <div class="field"><label>تاريخ التعيين</label><input id="prHire" type="date"></div>
+            <div class="field"><label>تاريخ انتهاء التجربة</label><input id="prEnd" type="date"></div>
+            <div class="field"><label>أداء العمل (من 25)</label><input id="prPerf" type="number" max="25" required></div>
+            <div class="field"><label>أنظمة العمل (من 25)</label><input id="prRules" type="number" max="25" required></div>
+            <div class="field"><label>المهارات والسمات (من 20)</label><input id="prTraits" type="number" max="20" required></div>
+            <div class="field"><label>المخالفات والجزاءات (من 15)</label><input id="prViol" type="number" max="15" required></div>
+            <div class="field"><label>المواظبة (من 15)</label><input id="prAtt" type="number" max="15" required></div>
+            <div class="field"><label>التوصية النهائية</label>
+              <select id="prDec"><option>تثبيت الموظف</option><option>إنهاء خدمة الموظف</option><option>تمديد فترة التجربة لثلاثة أشهر أخرى</option></select>
+            </div>
+          </div>
+          <button type="submit" class="btn"><i class="fa-solid fa-save"></i> حفظ تقييم فترة التجربة</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 8. الصلاحيات والرقابة -->
+    <div id="admin" class="section">
+      <div class="card">
+        <h3><i class="fa-solid fa-user-shield"></i> إدارة المستخدمين والصلاحيات</h3>
+        <form onsubmit="handleSaveUser(event)">
+          <div class="form-grid">
+            <div class="field"><label>الاسم</label><input id="uName" required></div>
+            <div class="field"><label>الهاتف</label><input id="uPhone" required></div>
+            <div class="field"><label>الدور</label><select id="uRole"><option>DEPT_MANAGER</option><option>HR_MANAGER</option><option>GM</option><option>INTERVIEW_COMMITTEE</option><option>AUDITOR</option></select></div>
+            <div class="field"><label>الشركة</label><select id="uEntity"></select></div>
+            <div class="field"><label>الإدارة</label><input id="uDept"></div>
+          </div>
+          <button type="submit" class="btn"><i class="fa-solid fa-user-check"></i> حفظ المستخدم</button>
+        </form>
+        <div class="table-wrap" style="margin-top:16px;">
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th>الاسم</th>
+              <th>الهاتف</th>
+              <th>الدور</th>
+              <th>الشركة</th>
+              <th>الإدارة</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="usersListBody">
+            <tr><td colspan="7" style="text-align:center;">جاري تحميل المستخدمين...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="margin:0; border:none;"><i class="fa-solid fa-shield-halved"></i> النسخ الاحتياطي</h3>
+          <button type="button" class="btn gold btn-sm" onclick="handleBackup()"><i class="fa-solid fa-cloud-arrow-up"></i> أخذ نسخة احتياطية الآن (Google Drive)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- بوابة التقديم العامة -->
+    <div id="publicCareerSection" class="section">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0; border:none;"><i class="fa-solid fa-briefcase"></i> بوابة التقديم الإلكتروني للوظائف الشاغرة</h3>
+          <button type="button" class="btn secondary btn-sm" onclick="backFromCareer()"><i class="fa-solid fa-arrow-right"></i> العودة (للبوابة / النظام)</button>
+        </div>
+        <form id="officialAppForm" onsubmit="handlePublicApply(event)">
+          <!-- 1) البيانات الشخصية -->
+          <div class="sub-heading">1) البيانات الشخصية</div>
+          <div class="form-grid">
+            <div class="field"><label>الوظيفة الشاغرة <span>*</span></label><select id="appReqId" required></select></div>
+            <div class="field"><label>الاسم رباعياً <span>*</span></label><input id="appName" required></div>
+            <div class="field"><label>اللقب</label><input id="appLastName"></div>
+            <div class="field"><label>الجنسية</label><input id="appNationality" value="يمني"></div>
+            <div class="field"><label>تاريخ الميلاد</label><input id="appBirthDate" type="date"></div>
+            <div class="field"><label>محل الميلاد</label><input id="appBirthPlace"></div>
+            <div class="field"><label>العنوان الحالي</label><input id="appCurrAddress"></div>
+            <div class="field"><label>رقم الهاتف (الحالي / واتساب) <span>*</span></label><input id="appPhone" type="tel" required></div>
+            <div class="field"><label>العنوان الدائم</label><input id="appPermAddress"></div>
+            <div class="field"><label>رقم هاتف العنوان الدائم</label><input id="appPermPhone" type="tel"></div>
+            <div class="field"><label>البريد الإلكتروني</label><input id="appEmail" type="email"></div>
+            <div class="field"><label>رقم البطاقة الشخصية / العائلية / الجواز</label><input id="appNatId"></div>
+            <div class="field"><label>محل الإصدار</label><input id="appIdPlace"></div>
+            <div class="field"><label>تاريخ الإصدار</label><input id="appIdDate" type="date"></div>
+            <div class="field"><label>الحالة الاجتماعية</label>
+              <select id="appMarital"><option>عازب</option><option>متزوج</option><option>مطلق</option><option>أرمل</option></select>
+            </div>
+            <div class="field"><label>هل تعاني من مرض مزمن أو متكرر؟</label>
+              <select id="appChronic" onchange="document.getElementById('appChronicType').classList.toggle('hidden', this.value!=='نعم')"><option value="لا">لا</option><option value="نعم">نعم</option></select>
+            </div>
+            <div class="field hidden" id="appChronicType"><label>نوع المرض</label><input id="appChronicTxt"></div>
+            <div class="field"><label>هل أجريت لك عملية جراحية من قبل؟</label>
+              <select id="appSurgery" onchange="document.getElementById('appSurgeryType').classList.toggle('hidden', this.value!=='نعم')"><option value="لا">لا</option><option value="نعم">نعم</option></select>
+            </div>
+            <div class="field hidden" id="appSurgeryType"><label>نوع العملية</label><input id="appSurgeryTxt"></div>
+          </div>
+          <div class="field">
+            <label>العادات:</label>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="appHabit" value="تدخين"> تدخين</label>
+              <label class="chip"><input type="checkbox" name="appHabit" value="قات"> قات</label>
+              <label class="chip"><input type="checkbox" name="appHabit" value="أخرى"> أخرى</label>
+            </div>
+          </div>
+
+          <!-- 2) معارف داخل المؤسسة -->
+          <div class="sub-heading">2) أذكر أسماء اثنين من العاملين في المؤسسة ممن تعرفهم</div>
+          <div class="form-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:8px;">
+            <div class="field"><label>أ- الاسم</label><input id="appStaff1Name"></div>
+            <div class="field"><label>الإدارة</label><input id="appStaff1Dept"></div>
+            <div class="field"><label>صلته بك</label><input id="appStaff1Rel"></div>
+          </div>
+          <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="field"><label>ب- الاسم</label><input id="appStaff2Name"></div>
+            <div class="field"><label>الإدارة</label><input id="appStaff2Dept"></div>
+            <div class="field"><label>صلته بك</label><input id="appStaff2Rel"></div>
+          </div>
+
+          <!-- 3) معارف خارج المؤسسة -->
+          <div class="sub-heading">3) أذكر أسماء اثنين ممن تعرفهم خارج المؤسسة يمكن الاتصال بهم</div>
+          <div class="form-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:8px;">
+            <div class="field"><label>1- الاسم</label><input id="appRef1Name"></div>
+            <div class="field"><label>العنوان</label><input id="appRef1Addr"></div>
+            <div class="field"><label>الوظيفة</label><input id="appRef1Job"></div>
+            <div class="field"><label>رقم الهاتف</label><input id="appRef1Phone" type="tel"></div>
+          </div>
+          <div class="form-grid" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="field"><label>2- الاسم</label><input id="appRef2Name"></div>
+            <div class="field"><label>العنوان</label><input id="appRef2Addr"></div>
+            <div class="field"><label>الوظيفة</label><input id="appRef2Job"></div>
+            <div class="field"><label>رقم الهاتف</label><input id="appRef2Phone" type="tel"></div>
+          </div>
+
+          <!-- 4) معلومات الوظيفة المطلوبة -->
+          <div class="sub-heading">4) معلومات الوظيفة المطلوبة</div>
+          <div class="form-grid">
+            <div class="field"><label>الوظيفة التي تتفق مع قدراتك ومعارفك</label><input id="appDesiredJob"></div>
+            <div class="field"><label>الراتب الذي تتوقعه <span>*</span></label><input id="appSalary" type="number" required></div>
+            <div class="field"><label>الرغبة في العمل الإضافي</label><select id="appOvertime"><option>أرغب</option><option>لا أرغب</option></select></div>
+            <div class="field"><label>صفة التوظيف</label><select id="appJobType"><option>ارتباط دائم</option><option>دوام جزئي</option><option>مؤقت</option></select></div>
+            <div class="field" style="grid-column: 1 / -1;"><label>المزايا التي تتوقعها</label><input id="appBenefits"></div>
+          </div>
+
+          <!-- 5) المؤهلات العلمية -->
+          <div class="sub-heading">5) المؤهلات العلمية (الأعلى ثم الأدنى)</div>
+          <div class="form-grid" style="margin-bottom:8px;">
+            <div class="field"><label>المؤهل الدراسي الرئيسي (للفرز الآلي) <span>*</span></label>
+              <select id="appDeg" onchange="onAppDegChange()">
+                <option>دكتوراه</option><option>ماجستير</option><option selected>بكالوريوس</option>
+                <option>دبلوم</option><option>ثانوية عامة</option><option>إعدادية / أساسية</option><option>بدون مؤهل (أقرأ وأكتب)</option>
+              </select>
+            </div>
+            <div class="field" id="appSpecWrap"><label>التخصص العلمي الدقيق</label><input id="appSpec" placeholder="اكتب التخصص أو اتركه فارغاً للثانوية"></div>
+            <div class="field" id="appGpaWrap"><label>المعدل / التقدير العام</label><select id="appGpa"><option>امتياز</option><option selected>جيد جداً</option><option>جيد</option><option>مقبول</option><option>لا يوجد</option></select></div>
+          </div>
+          <div class="table-wrap" style="margin-bottom:8px;">
+            <table style="min-width:600px;">
+              <thead><tr><th>المؤهل الدراسي</th><th>جهة التخرج</th><th>سنة التخرج</th><th>بلد التخرج</th><th>المعدل العام</th></tr></thead>
+              <tbody id="eduRowsBody">
+                <tr>
+                  <td><input class="edu-deg" placeholder="مثال: بكالوريوس"></td>
+                  <td><input class="edu-uni" placeholder="الجامعة / المعهد"></td>
+                  <td><input class="edu-year" placeholder="2020"></td>
+                  <td><input class="edu-country" value="اليمن"></td>
+                  <td><input class="edu-gpa" placeholder="جيد جداً / 85%"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="btn secondary btn-sm" onclick="addEduRow()"><i class="fa-solid fa-plus"></i> إضافة مؤهل آخر</button>
+
+          <!-- 6) الدورات التدريبية -->
+          <div class="sub-heading">6) الدورات التدريبية</div>
+          <div class="table-wrap" style="margin-bottom:8px;">
+            <table style="min-width:650px;">
+              <thead><tr><th>عنوان الدورة</th><th>الجهة المنظمة</th><th>تاريخها</th><th>المدة</th><th>التقدير</th><th>ملاحظات</th></tr></thead>
+              <tbody id="courseRowsBody">
+                <tr>
+                  <td><input class="crs-title"></td><td><input class="crs-org"></td><td><input class="crs-date" type="date"></td>
+                  <td><input class="crs-dur"></td><td><input class="crs-grade"></td><td><input class="crs-note"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="btn secondary btn-sm" onclick="addCourseRow()"><i class="fa-solid fa-plus"></i> إضافة دورة أخرى</button>
+
+          <!-- 7) الخبرات السابقة -->
+          <div class="sub-heading">7) الخبرات السابقة</div>
+          <div class="form-grid" style="margin-bottom:8px;">
+            <div class="field"><label>سنوات الخبرة التخصصية (اكتب 0 إذا لا يوجد)</label><input id="appRelExp" type="number" min="0" value="0"></div>
+            <div class="field"><label>آخر شركة / جهة عمل (اتركه فارغاً إذا لا يوجد)</label><input id="appLastComp" placeholder="لا يوجد / خريج جديد"></div>
+          </div>
+          <div class="table-wrap" style="margin-bottom:8px;">
+            <table style="min-width:600px;">
+              <thead><tr><th>الوظيفة</th><th>اسم جهة العمل</th><th>مدة الخبرة</th><th>الراتب الشامل</th><th>سبب ترك الخدمة</th></tr></thead>
+              <tbody id="expRowsBody">
+                <tr>
+                  <td><input class="exp-job"></td><td><input class="exp-comp"></td><td><input class="exp-dur"></td>
+                  <td><input class="exp-sal"></td><td><input class="exp-reason"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="btn secondary btn-sm" onclick="addExpRow()"><i class="fa-solid fa-plus"></i> إضافة خبرة أخرى</button>
+
+          <!-- 8) اللغات الأجنبية -->
+          <div class="sub-heading">8) اللغات الأجنبية التي تجيدها</div>
+          <div class="table-wrap" style="margin-bottom:8px;">
+            <table style="min-width:550px;">
+              <thead><tr><th>اللغة</th><th>الكتابة</th><th>القراءة والفهم</th><th>التحدث</th></tr></thead>
+              <tbody id="langRowsBody">
+                <tr>
+                  <td><input class="lng-name" value="اللغة الإنجليزية"></td>
+                  <td><select class="lng-w"><option value="جيد">جيد</option><option value="متوسط">متوسط</option><option value="ضعيف">ضعيف</option></select></td>
+                  <td><select class="lng-r"><option value="جيد">جيد</option><option value="متوسط">متوسط</option><option value="ضعيف">ضعيف</option></select></td>
+                  <td><select class="lng-s"><option value="جيد">جيد</option><option value="متوسط">متوسط</option><option value="ضعيف">ضعيف</option></select></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="btn secondary btn-sm" onclick="addLangRow()"><i class="fa-solid fa-plus"></i> إضافة لغة أخرى</button>
+
+          <!-- 9 & 10) المهارات الخاصة والإنجازات -->
+          <div class="sub-heading">9) هل لديك مهارات خاصة مميزة؟ أذكرها</div>
+          <div class="field"><textarea id="appSkills" rows="2" placeholder="أدخل المهارات مفصولة بفاصلة..." required></textarea></div>
+
+          <div class="sub-heading">10) هل يوجد شيء تفخر بإنجازه أو المساهمة في تنفيذه في حياتك العملية؟</div>
+          <div class="field"><textarea id="appAchievements" rows="2" placeholder="اذكره بإيجاز..."></textarea></div>
+
+          <div class="field"><label>إرفاق السيرة الذاتية (PDF - اختياري)</label><input id="appCvFile" type="file" accept=".pdf,.doc,.docx"></div>
+
+          <!-- الإقرار -->
+          <div style="background:var(--pale); border:1.5px solid var(--green); padding:12px; border-radius:10px; margin:14px 0;">
+            <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; font-weight:700; font-size:0.86rem; color:var(--green);">
+              <input type="checkbox" id="appAgreeChk" style="width:auto; margin-top:5px;" required>
+              <span>إقرار: أقر وأؤكد بأن جميع المعلومات آنفة الذكر صحيحة وكاملة من جميع النواحي، وإذا اتضح لاحقاً بأنها غير صحيحة أو ناقصة فإن للشركة الحق في اتخاذ كافة الإجراءات المناسبة ضدي دون الحاجة لإنذار مسبق.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-full"><i class="fa-solid fa-paper-plane"></i> إرسال طلب التوظيف الرسمي</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">إدارة الموارد البشرية • مجموعة عبده علي الزيلعي وشركاه — مؤسسة الزيلعي للدواجن © 2026</footer>
+</div>
+
+<!-- نافذة مساعدة F1 -->
+<div id="helpModal" class="modal hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="modal-card">
+    <h3 style="color:var(--green); border-bottom:2px solid var(--gold); padding-bottom:6px; margin-bottom:10px;"><i class="fa-solid fa-circle-info"></i> دليل الشاشة الحالية (F1)</h3>
+    <div id="helpModalBody" style="font-size:0.9rem; line-height:1.9;"></div>
+    <button class="btn secondary btn-sm" style="margin-top:12px;" onclick="document.getElementById('helpModal').classList.add('hidden')">إغلاق</button>
+  </div>
+</div>
+
+<!-- نافذة طباعة الـ 12 نموذجاً رسمياً -->
+<div id="docsModal" class="modal hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="modal-card">
+    <h3 style="color:var(--green); border-bottom:2px solid var(--gold); padding-bottom:6px; margin-bottom:12px;"><i class="fa-solid fa-print"></i> إدارة التسكين وطباعة الملف الوظيفي الرسمي (A4)</h3>
+    <div id="docsFormArea" class="form-grid"></div>
+    <button class="btn" style="margin:10px 0;" onclick="saveActiveOnboarding()"><i class="fa-solid fa-save"></i> حفظ بيانات التسكين والضمانة</button>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; border-top:1px solid var(--line); padding-top:10px;">
+      <button class="btn gold btn-sm" onclick="printOfficialForm('contract')">1. عقد العمل الرسمي</button>
+      <button class="btn gold btn-sm" onclick="printOfficialForm('appointment')">2. قرار التعيين</button>
+      <button class="btn gold btn-sm" onclick="printOfficialForm('placement')">3. قرار التسكين والراتب</button>
+      <button class="btn gold btn-sm" onclick="printOfficialForm('medical')">4. طلب فحص طبي (الريادة)</button>
+      <button class="btn gold btn-sm" onclick="printOfficialForm('guarantee')">5. ضمانة تجارية</button>
+      <button class="btn gold btn-sm" onclick="printOfficialForm('dedication')">6. إقرار التفرغ الكامل</button>
+      <button class="btn gold btn-sm" onclick="printOfficialForm('nda')">7. تعهد سرية العمل</button>
+      <button class="btn gold btn-sm" onclick="printOfficialForm('commencement')">8. مباشرة عمل</button>
+    </div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+  let portalState = { authenticated: false, user: null, entities: [], openRequisitions: [], requisitions: [], applications: [], users: [] };
+  let activeTabId = 'dashboard';
+  let activeOnbApp = null;
+
+  const HELP_DOCS = {
+    dashboard: '<strong>لوحة المؤشرات:</strong> تعرض ملخص أعداد طلبات التعيين والمتقدمين والمعينين في المجموعة.',
+    requisitions: '<strong>طلبات التعيين (الاحتياج):</strong> ترفع الإدارات طلب التعيين مع إخفاء سقف الراتب عن غير المختصين. إذا كانت الوظيفة <em>معتمدة بالربط أو الهيكل</em> تُعفى تلقائياً من اعتماد المدير العام بعد موافقة الموارد البشرية. يمكنك الطباعة الورقية A4 كبديل للاعتماد الإلكتروني.',
+    candidates: '<strong>المرشحون واللجان:</strong> متابعة المتقدمين، فرزهم آلياً بناءً على تعدد المؤهلات والخبرة التخصصية، وتشكيل لجنة المقابلة من مستخدمي النظام.',
+    exams: '<strong>الاختبارات الفنية:</strong> يمكنك إضافة الأسئلة يدوياً أو الضغط على <em>توليد الأسئلة بالذكاء الاصطناعي (AI)</em> وتعديلها قبل الحفظ.',
+    interviews: '<strong>نموذج المقابلة الرسمي (40/60):</strong> يطابق نموذجكم المعتمد (40 درجة متطلبات أساسية + 60 درجة جدارات وظيفية = 100).',
+    offers: '<strong>التسكين والنماذج (12):</strong> أدخل تفاصيل الراتب الأساسي والبدلات والضمانة التجارية، ثم اطبع عقد العمل وقرار التعيين وطلب الفحص الطبي ومباشرة العمل بصيغة A4.',
+    probation: '<strong>تقييم فترة التجربة:</strong> تقييم الموظف خلال 6 أشهر (100 درجة) مع التوصية بالتثبيت أو التمديد أو الإنهاء.',
+    admin: '<strong>الصلاحيات والرقابة:</strong> إدارة المستخدمين وتوزيع الصلاحيات الدقيقة وأخذ نسخ احتياطية.'
+  };
+
+  window.addEventListener('keydown', function(e) {
+    if (e.key === 'F1') { e.preventDefault(); openHelpF1(); }
+  });
+  function openHelpF1() {
+    document.getElementById('helpModalBody').innerHTML = HELP_DOCS[activeTabId] || 'اضغط F1 في أي شاشة لعرض شرحها ومهام أزرارها.';
+    document.getElementById('helpModal').classList.remove('hidden');
+  }
+  function togglePass(inputId, btnEl) {
+    const inp = document.getElementById(inputId), icon = btnEl.querySelector('i');
+    if (inp.type === 'password') { inp.type = 'text'; icon.classList.replace('fa-eye', 'fa-eye-slash'); }
+    else { inp.type = 'password'; icon.classList.replace('fa-eye-slash', 'fa-eye'); }
+  }
+  function setLoading(show, text) {
+    const l = document.getElementById('globalLoader');
+    document.getElementById('loaderText').textContent = text || 'جاري الحفظ وتنفيذ العملية، يرجى الانتظار...';
+    if (show) l.classList.add('show'); else l.classList.remove('show');
+  }
+  function getToken() { return sessionStorage.getItem('AZ_ATS5_TOKEN') || ''; }
+  function userCan(p) { return portalState.user && (portalState.user.role === 'SUPER_ADMIN' || (portalState.user.permissions || []).indexOf(p) !== -1); }
+  function showMsg(t, ok) { const b = document.getElementById('msgBox'); b.textContent = t; b.className = 'alert ' + (ok ? 'success' : 'error'); window.scrollTo(0,0); }
+  function showTab(id, btn) {
+    activeTabId = id;
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+  function showLogin() { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.getElementById('mainTabs').classList.add('hidden'); document.getElementById('loginScreen').classList.remove('hidden'); }
+  function showPublicCareer() { document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('mainTabs').classList.add('hidden'); document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.getElementById('publicCareerSection').classList.add('active'); }
+  function backFromCareer() {
+    if (!confirm('هل تريد العودة؟ سيتم فقدان أي بيانات غير مرسلة في نموذج التقديم.')) return;
+    if (portalState && portalState.authenticated) {
+      document.getElementById('publicCareerSection').classList.remove('active');
+      document.getElementById('mainTabs').classList.remove('hidden');
+      showTab('dashboard', document.getElementById('tabBtnDash'));
+    } else {
+      showLogin();
+    }
+  }
+
+  function checkPhoneStep() {
+    setLoading(true, 'جاري التحقق من رقم الهاتف...');
+    google.script.run.withSuccessHandler(res => {
+      setLoading(false);
+      if (!res.exists) { alert(res.message); return; }
+      document.getElementById('btnCheckPhone').classList.add('hidden');
+      if (res.hasPassword) { document.getElementById('welcomeName1').textContent = res.fullName; document.getElementById('existingPassBox').classList.remove('hidden'); }
+      else { document.getElementById('welcomeName2').textContent = res.fullName; document.getElementById('firstTimePassBox').classList.remove('hidden'); }
+    }).checkPhoneStatus(document.getElementById('loginPhone').value);
+  }
+  function handleFirstPass() {
+    setLoading(true, 'جاري تفعيل الحساب...');
+    google.script.run.withSuccessHandler(res => { setLoading(false); if (!res.success) { alert(res.message); return; } sessionStorage.setItem('AZ_ATS5_TOKEN', res.token); initPortal(); })
+      .setupFirstTimePassword(document.getElementById('loginPhone').value, document.getElementById('newPass1').value, document.getElementById('newPass2').value);
+  }
+  function handleLogin() {
+    setLoading(true, 'جاري تسجيل الدخول...');
+    google.script.run.withSuccessHandler(res => { setLoading(false); if (!res.success) { alert(res.message); return; } sessionStorage.setItem('AZ_ATS5_TOKEN', res.token); initPortal(); })
+      .loginUser(document.getElementById('loginPhone').value, document.getElementById('loginPass').value);
+  }
+  function handleLogout() { sessionStorage.removeItem('AZ_ATS5_TOKEN'); location.reload(); }
+
+  function initPortal() {
+    setLoading(true, 'جاري تحميل بيانات النظام...');
+    google.script.run.withSuccessHandler(res => {
+      setLoading(false);
+      portalState = res;
+      const eOpts = (res.entities || []).map(e => `<option>${e}</option>`).join('');
+      ['reqEntity','uEntity'].forEach(id => document.getElementById(id).innerHTML = eOpts);
+     localStorage.setItem('ATS_OPEN_REQS', JSON.stringify(res.openRequisitions || []));
+      loadCachedOpenReqs();
+      if (!res.authenticated) { showLogin(); return; }
+      loadUsersTable();
+
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainTabs').classList.remove('hidden');
+      document.getElementById('userHeaderInfo').classList.remove('hidden');
+      document.getElementById('hdrUserName').textContent = res.user.fullName;
+      document.getElementById('hdrUserRole').textContent = res.user.role;
+      document.getElementById('hdrUserEntity').textContent = ' — ' + res.user.entity;
+
+      document.getElementById('maxSalaryWrap').classList.toggle('hidden', !userCan('FLD_VIEW_SALARY'));
+      document.getElementById('kpiReqs').textContent = res.requisitions.length;
+      document.getElementById('kpiApps').textContent = res.applications.length;
+      document.getElementById('kpiHired').textContent = res.applications.filter(a => a.Stage === 'Hired').length;
+
+      document.getElementById('exReqId').innerHTML = res.requisitions.map(r => `<option value="${r.Req_ID}">${r.Title}</option>`).join('');
+      document.getElementById('scAppId').innerHTML = res.applications.map(a => `<option value="${a.App_ID}">${a.Candidate_Name} (${a.Job_Title})</option>`).join('');
+
+      renderReqs(); renderApps(); renderOffers();
+      showTab('dashboard', document.getElementById('tabBtnDash'));
+    }).getPortalData(getToken());
+  }
+
+  function renderReqs() {
+    document.getElementById('reqsTable').innerHTML = portalState.requisitions.map(r => `<tr>
+      <td><strong>${r.Req_ID}</strong></td>
+      <td>${r.Title}<br><small>${r.Entity} — ${r.Department}</small></td>
+      <td><small>${r.Budget_Basis}</small></td>
+      <td>${r.Required_Degrees}</td>
+      <td><span class="badge ${r.Status}">${r.Status}</span></td>
+      <td>
+        <div style="display:flex; gap:4px; flex-wrap:wrap;">
+          ${(userCan('ACT_APPROVE_DEPT') && r.Status==='Pending_Dept_Approval') ? `<button class="btn btn-sm" onclick="approveReq('${r.Req_ID}','DEPT','Approve')">اعتماد الإدارة</button>` : ''}
+          ${(userCan('ACT_APPROVE_HR') && r.Status==='Pending_HR_Approval') ? `<button class="btn btn-sm" onclick="approveReqHR('${r.Req_ID}')">اعتماد HR</button>` : ''}
+          ${(userCan('ACT_APPROVE_GM') && r.Status==='Pending_GM_Approval') ? `<button class="btn btn-sm" onclick="approveReq('${r.Req_ID}','GM','Approve')">اعتماد المدير العام</button>` : ''}
+          ${(userCan('ACT_APPROVE_HR') && r.Status!=='Open') ? `<button class="btn secondary btn-sm" onclick="approveReq('${r.Req_ID}','PAPER','Approve')">اعتماد بنسخة موقعة</button>` : ''}
+          <button class="btn gold btn-sm" onclick="printReqA4('${r.Req_ID}')">طباعة طلب التعيين A4</button>
+        </div>
+      </td>
+    </tr>`).join('');
+  }
+
+  function handleCreateReq(e) {
+    e.preventDefault();
+    const degs = Array.from(document.querySelectorAll('input[name="reqDegChk"]:checked')).map(c => c.value).join(', ');
+    setLoading(true, 'جاري حفظ طلب التعيين...');
+    google.script.run.withSuccessHandler(res => { setLoading(false); showMsg(res.message, res.success); if (res.success) initPortal(); })
+      .createRequisition(getToken(), {
+        entity: document.getElementById('reqEntity').value, department: document.getElementById('reqDept').value,
+        section: document.getElementById('reqSection').value, title: document.getElementById('reqTitle').value,
+        grade: document.getElementById('reqGrade').value, count: document.getElementById('reqCount').value,
+        type: document.getElementById('reqType').value, employmentType: document.getElementById('reqEmpType').value,
+        sourceProposed: document.getElementById('reqSource').value, budgetBasis: document.getElementById('reqBasis').value,
+        minExp: document.getElementById('reqMinExp').value, requiredDegrees: degs,
+        requiredSpec: document.getElementById('reqSpec').value, keySkills: document.getElementById('reqSkills').value,
+        targetStartDate: document.getElementById('reqStartDate').value, maxSalary: document.getElementById('reqMaxSalary').value,
+        justification: document.getElementById('reqJustification').value
+      });
+  }
+
+  function approveReq(id, step, dec) {
+    setLoading(true, 'جاري تنفيذ الاعتماد...');
+    google.script.run.withSuccessHandler(res => { setLoading(false); showMsg(res.message, res.success); initPortal(); })
+      .approveRequisitionStep(getToken(), id, step, dec, 0);
+  }
+  function approveReqHR(id) {
+    const sal = prompt('حدد سقف الراتب المعتمد لهذا الشاغر (أو اتركه فارغاً):', '');
+    setLoading(true, 'جاري اعتماد الموارد البشرية...');
+    google.script.run.withSuccessHandler(res => { setLoading(false); showMsg(res.message, res.success); initPortal(); })
+      .approveRequisitionStep(getToken(), id, 'HR', 'Approve', sal || 0);
+  }
+
+  function renderApps() {
+    document.getElementById('appsTable').innerHTML = portalState.applications.map(a => `<tr>
+      <td>${a.App_ID}</td>
+      <td><strong>${a.Candidate_Name}</strong><br><small>${a.Job_Title}</small></td>
+      <td>${a.Degree} — ${a.Specialization}<br><small>خبرة: ${a.Relevant_Exp} س</small></td>
+      <td><strong>${a.Screening_Score}/100</strong></td>
+      <td>${a.Evaluated_Count}/${a.Committee_Size || '-'}</td>
+      <td><span class="badge">${a.Stage}</span></td>
+      <td>
+        <select onchange="moveAppStage('${a.App_ID}', this.value)">
+          <option value="">نقل...</option><option value="HR_Interview">مقابلة HR</option><option value="Tech_Interview">مقابلة لجنة</option><option value="Offer">إصدار عرض وتعيين</option><option value="Hired">تعيين مباشر</option>
+        </select>
+      </td>
+    </tr>`).join('');
+  }
+  function moveAppStage(id, stg) {
+    if (!stg) return;
+    setLoading(true, 'جاري تحديث المرحلة...');
+    google.script.run.withSuccessHandler(res => { setLoading(false); showMsg(res.message, res.success); initPortal(); })
+      .assignCommitteeAndMove(getToken(), id, [], stg);
+  }
+
+  function handleAIGenerateExam() {
+    const reqId = document.getElementById('exReqId').value;
+    const req = portalState.requisitions.find(r => r.Req_ID === reqId) || { Title: document.getElementById('exTitle').value, Required_Spec: '', Key_Skills: '' };
+    setLoading(true, 'جاري توليد أسئلة الاختبار بالذكاء الاصطناعي...');
+    google.script.run.withSuccessHandler(res => {
+      setLoading(false);
+      showMsg('تم توليد الأسئلة بنجاح (' + res.source + '). يمكنك تعديلها أدناه قبل الحفظ.', true);
+      const box = document.getElementById('examQsContainer'); box.innerHTML = '';
+      (res.questions || []).forEach(q => addManualQuestionRow(q.type, q));
+    }).generateExamWithAI(getToken(), req.Title, req.Required_Spec, req.Key_Skills);
+  }
+  function addManualQuestionRow(type, prefill) {
+    const q = prefill || { type: type, q: '', options: ['','',''], correct: 0, points: 25 };
+    const div = document.createElement('div'); div.className = 'card'; div.dataset.qtype = q.type;
+    div.innerHTML = `<div class="form-grid"><div class="field"><label>السؤال</label><input class="qt" value="${q.q}"></div>
+      ${q.type==='mcq'?`<div class="field"><label>الخيارات (بفاصلة)</label><input class="qo" value="${(q.options||[]).join(', ')}"></div>`:''}
+      <div class="field"><label>الدرجة</label><input class="qp" type="number" value="${q.points}"></div></div>`;
+    document.getElementById('examQsContainer').appendChild(div);
+  }
+  function handleCreateExam(e) {
+    e.preventDefault();
+    const qs = Array.from(document.getElementById('examQsContainer').children).map(c => ({
+      type: c.dataset.qtype, q: c.querySelector('.qt').value, points: Number(c.querySelector('.qp').value),
+      options: c.querySelector('.qo') ? c.querySelector('.qo').value.split(',') : []
+    }));
+    setLoading(true, 'جاري حفظ الاختبار...');
+    google.script.run.withSuccessHandler(res => { setLoading(false); showMsg(res.message, res.success); })
+      .createExam(getToken(), { reqId: document.getElementById('exReqId').value, title: document.getElementById('exTitle').value, durationMin: document.getElementById('exDur').value, questions: qs });
+  }
+
+  function handleOfficialScorecard(e) {
+    e.preventDefault();
+    setLoading(true, 'جاري حفظ تقييم المقابلة...');
+    google.script.run.withSuccessHandler(res => { setLoading(false); showMsg(res.message, res.success); initPortal(); })
+      .submitOfficialScorecard(getToken(), {
+        appId: document.getElementById('scAppId').value, reqEdu: document.getElementById('scEdu').value,
+        reqExp: document.getElementById('scExp').value, reqKnow: document.getElementById('scKnow').value,
+        reqOther: document.getElementById('scOther').value, compScore: document.getElementById('scComp').value,
+        recommendation: document.getElementById('scRec').value, notes: document.getElementById('scNotes').value
+      });
+  }
+
+  function renderOffers() {
+    const offs = portalState.applications.filter(a => a.Stage === 'Offer' || a.Stage === 'Hired');
+    document.getElementById('offersTable').innerHTML = offs.map(a => `<tr>
+      <td><strong>${a.Candidate_Name}</strong></td><td>${a.Job_Title}</td><td>${a.Offer ? a.Offer.Total_Salary : a.Expected_Salary}</td>
+      <td><button class="btn gold btn-sm" onclick="openDocsModal('${a.App_ID}')"><i class="fa-solid fa-print"></i> إدارة التسكين وطباعة النماذج (12)</button></td>
+    </tr>`).join('');
+  }
+  function openDocsModal(appId) {
+    activeOnbApp = portalState.applications.find(a => a.App_ID === appId);
+    const o = (activeOnbApp && activeOnbApp.Offer) ? activeOnbApp.Offer : {};
+    document.getElementById('docsFormArea').innerHTML = `
+      <div class="field"><label>الرقم الوظيفي</label><input id="oEmpNo" value="${o.Employee_No||''}"></div>
+      <div class="field"><label>الدرجة / الفئة</label><input id="oGrade" value="${o.Grade||''}"></div>
+      <div class="field"><label>الراتب الشامل</label><input id="oTotal" type="number" value="${o.Total_Salary||activeOnbApp.Expected_Salary}"></div>
+      <div class="field"><label>الراتب الأساسي</label><input id="oBasic" type="number" value="${o.Basic_Salary||''}"></div>
+      <div class="field"><label>بدل مواصلات</label><input id="oTrans" type="number" value="${o.Transport_Allowance||''}"></div>
+      <div class="field"><label>بدل مظهر</label><input id="oApp" type="number" value="${o.Appearance_Allowance||''}"></div>
+      <div class="field"><label>تاريخ المباشرة</label><input id="oStart" type="date" value="${o.Start_Date||''}"></div>
+      <div class="field"><label>اسم الضامن التجاري</label><input id="oGName" value="${o.Guarantor_Name||''}"></div>
+      <div class="field"><label>رقم السجل التجاري للضامن</label><input id="oGCR" value="${o.Guarantor_CR||''}"></div>
+    `;
+    document.getElementById('docsModal').classList.remove('hidden');
+  }
+  function saveActiveOnboarding() {
+    setLoading(true, 'جاري حفظ بيانات التسكين...');
+    google.script.run.withSuccessHandler(res => { setLoading(false); showMsg(res.message, res.success); initPortal(); })
+      .saveOnboardingDetails(getToken(), activeOnbApp.App_ID, {
+        employeeNo: document.getElementById('oEmpNo').value, grade: document.getElementById('oGrade').value,
+        totalSalary: document.getElementById('oTotal').value, basicSalary: document.getElementById('oBasic').value,
+        transportAllowance: document.getElementById('oTrans').value, appearanceAllowance: document.getElementById('oApp').value,
+        startDate: document.getElementById('oStart').value, guarantorName: document.getElementById('oGName').value, guarantorCR: document.getElementById('oGCR').value
+      });
+  }
+
+  function printReqA4(reqId) {
+    const r = portalState.requisitions.find(x => x.Req_ID === reqId);
+    document.getElementById('printArea').innerHTML = `
+      <h2 style="text-align:center;">طلب تعيين موظف — ${r.Entity}</h2>
+      <table>
+        <tr><th>المسمى الوظيفي</th><td>${r.Title}</td><th>القسم</th><td>${r.Section||'-'}</td></tr>
+        <tr><th>الإدارة</th><td>${r.Department}</td><th>الدرجة</th><td>${r.Grade||'-'}</td></tr>
+        <tr><th>نوع التوظيف</th><td>${r.Employment_Type}</td><th>مصدر التوظيف</th><td>${r.Source_Proposed}</td></tr>
+        <tr><th>حالة الاعتماد</th><td colspan="3">${r.Budget_Basis}</td></tr>
+        <tr><th>المؤهلات المطلوبة</th><td colspan="3">${r.Required_Degrees} — ${r.Required_Spec}</td></tr>
+        <tr><th>مبررات الطلب</th><td colspan="3">${r.Justification||'-'}</td></tr>
+      </table>
+      <div style="display:flex; justify-content:space-between; margin-top:40px; font-weight:bold;">
+        <div>الرئيس المباشر<br><br>...................</div><div>مدير الإدارة<br><br>...................</div><div>مدير الموارد البشرية<br><br>...................</div><div>المدير العام<br><br>...................</div>
+      </div>`;
+    window.print();
+  }
+
+  function printOfficialForm(type) {
+    const a = activeOnbApp; const o = a.Offer || {};
+    let html = `<h2 style="text-align:center; border-bottom:2px solid #000; padding-bottom:6px;">${a.Entity}</h2>`;
+    if (type === 'contract') {
+      html += `<h3 style="text-align:center;">عقد عمل رسمي</h3>
+        <p>تحرر هذا العقد بين الطرف الأول: <strong>${a.Entity}</strong> ويمثلها المدير العام <strong>${portalState.gmName}</strong>، والطرف الثاني: <strong>${a.Candidate_Name}</strong> بوظيفة: <strong>${a.Job_Title}</strong> بالإدارة: <strong>${a.Department}</strong> براتب شهري شامل قدره <strong>${o.Total_Salary || a.Expected_Salary}</strong> ريال يمني، ويُعد معيناً تحت الاختبار لمدة ستة أشهر وفق قانون العمل رقم 5 لسنة 1995م.</p>
+        <div style="display:flex; justify-content:space-between; margin-top:50px;"><div>الطرف الأول: ${portalState.gmName}<br>التوقيع: ...............</div><div>الطرف الثاني: ${a.Candidate_Name}<br>التوقيع: ...............</div></div>`;
+    } else if (type === 'medical') {
+      html += `<h3 style="text-align:center;">نموذج طلب فحص طبي — إلى مستشفى الريادة النموذجي</h3>
+        <p>مرسل إليكم الأخ/ <strong>${a.Candidate_Name}</strong>، بطاقة رقم: <strong>${a.National_ID}</strong>، المرشح لوظيفة: <strong>${a.Job_Title}</strong> لإجراء فحوصات اللياقة الصحية (الفحص العام، أشعة الصدر، البول، البراز، الدم، أذن-أنف-حنجرة، العين).</p>`;
+    } else if (type === 'placement') {
+      html += `<h3 style="text-align:center;">قرار تسكين وتحديد راتب</h3>
+        <table><tr><th>الاسم</th><td>${a.Candidate_Name}</td><th>الرقم الوظيفي</th><td>${o.Employee_No||'-'}</td></tr>
+        <tr><th>الوظيفة</th><td>${a.Job_Title}</td><th>الدرجة</th><td>${o.Grade||'-'}</td></tr>
+        <tr><th>الراتب الشامل</th><td>${o.Total_Salary||a.Expected_Salary}</td><th>الراتب الأساسي</th><td>${o.Basic_Salary||'-'}</td></tr></table>`;
+    } else if (type === 'guarantee') {
+      html += `<h3 style="text-align:center;">ضمانة تجارية</h3>
+        <p>أقر أنا الموقع أدناه بأني أضمن الأخ/ <strong>${a.Candidate_Name}</strong> المعين بوظيفة <strong>${a.Job_Title}</strong> ضماناً كاملاً لدى ${a.Entity}. اسم الضامن: <strong>${o.Guarantor_Name||'............'}</strong> — رقم السجل التجاري: <strong>${o.Guarantor_CR||'............'}</strong></p>`;
+    } else {
+      html += `<h3 style="text-align:center;">${type==='appointment'?'قرار تعيين':type==='dedication'?'إقرار بالتفرغ الكامل':type==='nda'?'تعهد سرية العمل':'مباشرة عمل'}</h3>
+        <p>الاسم: <strong>${a.Candidate_Name}</strong> | الوظيفة: <strong>${a.Job_Title}</strong> | الإدارة: <strong>${a.Department}</strong> | التاريخ: ${new Date().toLocaleDateString('ar-YE')}</p>`;
+    }
+    document.getElementById('printArea').innerHTML = html;
+    window.print();
+  }
+
+  function handleSaveProbation(e) {
+    e.preventDefault();
+    setLoading(true, 'جاري حفظ تقييم فترة التجربة...');
+    google.script.run.withSuccessHandler(res => { setLoading(false); showMsg(res.message, res.success); })
+      .saveProbationEval(getToken(), {
+        empName: document.getElementById('prName').value, jobTitle: document.getElementById('prJob').value, dept: document.getElementById('prDept').value,
+        hireDate: document.getElementById('prHire').value, endDate: document.getElementById('prEnd').value,
+        perf: document.getElementById('prPerf').value, rules: document.getElementById('prRules').value,
+        traits: document.getElementById('prTraits').value, violations: document.getElementById('prViol').value, attendance: document.getElementById('prAtt').value, decision: document.getElementById('prDec').value
+      });
+  }
+
+  function handleSaveUser(e) {
+    e.preventDefault();
+    setLoading(true, 'جاري حفظ المستخدم...');
+    google.script.run.withSuccessHandler(res => {
+      setLoading(false);
+      showMsg(res.message, res.success);
+      if (res.success) {
+        e.target.reset();
+        loadUsersTable();
+        initPortal();
+      }
+    }).saveSystemUser(getToken(), {
+      fullName: document.getElementById('uName').value,
+      phone: document.getElementById('uPhone').value,
+      role: document.getElementById('uRole').value,
+      entity: document.getElementById('uEntity').value,
+      department: document.getElementById('uDept').value
+    });
+  }
+
+  function loadUsersTable() {
+    const tbody = document.getElementById('usersListBody');
+    if (!tbody) return;
+    if (typeof google === 'undefined' || !google.script || !navigator.onLine) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">لا يمكن عرض المستخدمين بدون اتصال بالإنترنت.</td></tr>';
+      return;
+    }
+    google.script.run.withSuccessHandler(function(users) {
+      if (!users || !users.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">لا يوجد مستخدمون مسجلون حالياً.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = users.map(function(u) {
+        const isActive = (u.status === 'نشط' || u.status === 'Active');
+        return '<tr>' +
+          '<td>' + (u.name || '') + '</td>' +
+          '<td>' + (u.phone || '') + '</td>' +
+          '<td>' + (u.role || '') + '</td>' +
+          '<td>' + (u.entity || '') + '</td>' +
+          '<td>' + (u.dept || '') + '</td>' +
+          '<td><strong>' + (u.status || 'نشط') + '</strong></td>' +
+          '<td>' +
+            '<button type="button" class="btn secondary btn-sm" onclick="toggleUserStatus(\'' + u.phone + '\', \'' + (isActive ? 'موقوف' : 'نشط') + '\')">' +
+              (isActive ? 'إيقاف' : 'تفعيل') +
+            '</button>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+    }).getUsersList();
+  }
+
+  function toggleUserStatus(phone, newStatus) {
+    setLoading(true, 'جاري تحديث حالة المستخدم...');
+    google.script.run.withSuccessHandler(function(res) {
+      setLoading(false);
+      showMsg(res.message, res.success);
+      if (res.success) loadUsersTable();
+    }).updateUserStatus(phone, newStatus);
+  }
+
+  function handleBackup() {
+    setLoading(true, 'جاري أخذ نسخة احتياطية في Google Drive...');
+    google.script.run.withSuccessHandler(res => {
+      setLoading(false);
+      showMsg(res.message, res.success);
+    }).createDatabaseBackup(getToken());
+  }
+  function onAppDegChange() {
+    const d = document.getElementById('appDeg').value;
+    const noSpec = (d === 'ثانوية عامة' || d === 'إعدادية / أساسية' || d === 'بدون مؤهل (أقرأ وأكتب)');
+    document.getElementById('appSpecWrap').classList.toggle('hidden', d === 'بدون مؤهل (أقرأ وأكتب)');
+    document.getElementById('appGpaWrap').classList.toggle('hidden', d === 'بدون مؤهل (أقرأ وأكتب)');
+    if (noSpec) {
+      document.getElementById('appSpec').value = (d === 'ثانوية عامة') ? 'عام / علمي / أدبي' : 'لا يوجد';
+    }
+    if (d === 'بدون مؤهل (أقرأ وأكتب)') {
+      document.getElementById('appGpa').value = 'لا يوجد';
+    }
+  } {
+    document.getElementById('eduRowsBody').insertAdjacentHTML('beforeend',
+      '<tr><td><input class="edu-deg"></td><td><input class="edu-uni"></td><td><input class="edu-year"></td><td><input class="edu-country" value="اليمن"></td><td><input class="edu-gpa"></td></tr>');
+  }
+  function addCourseRow() {
+    document.getElementById('courseRowsBody').insertAdjacentHTML('beforeend',
+      '<tr><td><input class="crs-title"></td><td><input class="crs-org"></td><td><input class="crs-date" type="date"></td><td><input class="crs-dur"></td><td><input class="crs-grade"></td><td><input class="crs-note"></td></tr>');
+  }
+  function addExpRow() {
+    document.getElementById('expRowsBody').insertAdjacentHTML('beforeend',
+      '<tr><td><input class="exp-job"></td><td><input class="exp-comp"></td><td><input class="exp-dur"></td><td><input class="exp-sal"></td><td><input class="exp-reason"></td></tr>');
+  }
+  function addLangRow() {
+    document.getElementById('langRowsBody').insertAdjacentHTML('beforeend',
+      '<tr><td><input class="lng-name"></td><td><select class="lng-w"><option>جيد</option><option>متوسط</option><option>ضعيف</option></select></td><td><select class="lng-r"><option>جيد</option><option>متوسط</option><option>ضعيف</option></select></td><td><select class="lng-s"><option>جيد</option><option>متوسط</option><option>ضعيف</option></select></td></tr>');
+  }
+
+  function handlePublicApply(e) {
+    e.preventDefault();
+    const habits = Array.from(document.querySelectorAll('input[name="appHabit"]:checked')).map(c => c.value).join(', ');
+    const courses = Array.from(document.querySelectorAll('#courseRowsBody tr')).map(tr => ({
+      title: tr.querySelector('.crs-title').value, org: tr.querySelector('.crs-org').value,
+      date: tr.querySelector('.crs-date').value, dur: tr.querySelector('.crs-dur').value,
+      grade: tr.querySelector('.crs-grade').value, note: tr.querySelector('.crs-note').value
+    })).filter(x => x.title);
+
+    const exps = Array.from(document.querySelectorAll('#expRowsBody tr')).map(tr => ({
+      job: tr.querySelector('.exp-job').value, comp: tr.querySelector('.exp-comp').value,
+      dur: tr.querySelector('.exp-dur').value, sal: tr.querySelector('.exp-sal').value,
+      reason: tr.querySelector('.exp-reason').value
+    })).filter(x => x.comp || x.job);
+
+    const langs = Array.from(document.querySelectorAll('#langRowsBody tr')).map(tr => ({
+      lang: tr.querySelector('.lng-name').value, w: tr.querySelector('.lng-w').value,
+      r: tr.querySelector('.lng-r').value, s: tr.querySelector('.lng-s').value
+    })).filter(x => x.lang);
+
+    const payload = {
+      reqId: document.getElementById('appReqId').value,
+      fullName: (document.getElementById('appName').value + ' ' + document.getElementById('appLastName').value).trim(),
+      nationality: document.getElementById('appNationality').value,
+      birthDate: document.getElementById('appBirthDate').value,
+      birthPlace: document.getElementById('appBirthPlace').value,
+      city: document.getElementById('appCurrAddress').value,
+      permanentAddress: document.getElementById('appPermAddress').value + (document.getElementById('appPermPhone').value ? ' - هاتف: ' + document.getElementById('appPermPhone').value : ''),
+      phone: document.getElementById('appPhone').value,
+      email: document.getElementById('appEmail').value,
+      nationalId: document.getElementById('appNatId').value,
+      idIssuePlace: document.getElementById('appIdPlace').value,
+      idIssueDate: document.getElementById('appIdDate').value,
+      maritalStatus: document.getElementById('appMarital').value,
+      healthChronic: document.getElementById('appChronic').value === 'نعم' ? document.getElementById('appChronicTxt').value : 'لا',
+      healthSurgery: document.getElementById('appSurgery').value === 'نعم' ? document.getElementById('appSurgeryTxt').value : 'لا',
+      habits: habits,
+      degree: document.getElementById('appDeg').value,
+      specialization: document.getElementById('appSpec').value,
+      gpaGrade: document.getElementById('appGpa').value,
+     relevantExp: document.getElementById('appRelExp').value || '0',
+      lastCompany: document.getElementById('appLastComp').value.trim() || 'لا يوجد',
+      previousCompanies: exps.map(x => x.comp + ' (' + x.job + ' - ' + x.dur + ')').join(' | '),
+      expectedSalary: document.getElementById('appSalary').value,
+      skills: document.getElementById('appSkills').value,
+      achievements: document.getElementById('appAchievements').value,
+      coursesJSON: JSON.stringify(courses),
+      languagesJSON: JSON.stringify(langs),
+      cvFile: null
+    };
+
+    const WEB_APP_URL = 'PUT_YOUR_WEB_APP_URL_HERE';
+
+    const saveOffline = () => {
+      const q = JSON.parse(localStorage.getItem('ATS_OFFLINE_QUEUE') || '[]');
+      q.push(payload);
+      localStorage.setItem('ATS_OFFLINE_QUEUE', JSON.stringify(q));
+      updateOfflineBar();
+      showMsg('لا يوجد إنترنت حالياً — تم حفظ الطلب محلياً على الجهاز بنجاح! اضغط "مزامنة الآن" عند عودة الاتصال.', true);
+      e.target.reset();
+    };
+
+    const sendNow = () => {
+      // إذا فُتح الملف من الرابط السحابي والإنترنت متصل
+      if (typeof google !== 'undefined' && google.script && navigator.onLine) {
+        setLoading(true, 'جاري إرسال طلب التوظيف الرسمي...');
+        google.script.run
+          .withSuccessHandler(res => { setLoading(false); showMsg(res.message, res.success); if (res.success) e.target.reset(); })
+          .withFailureHandler(() => { setLoading(false); saveOffline(); })
+          .submitApplication(payload);
+      } else if (navigator.onLine && WEB_APP_URL.indexOf('http') === 0) {
+        // إذا فُتح الملف من الكمبيوتر محلياً والإنترنت متصل
+        setLoading(true, 'جاري الإرسال إلى Google Sheets...');
+        fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(payload) })
+          .then(r => r.json())
+          .then(res => { setLoading(false); showMsg(res.message, res.success); if (res.success) e.target.reset(); })
+          .catch(() => { setLoading(false); saveOffline(); });
+      } else {
+        // في حال انقطاع الإنترنت
+        saveOffline();
+      }
+    };
+
+    const fileInput = document.getElementById('appCvFile');
+    if (fileInput.files && fileInput.files[0]) {
+      const f = fileInput.files[0];
+      const reader = new FileReader();
+      reader.onload = ev => { payload.cvFile = { fileName: f.name, mimeType: f.type, base64Data: ev.target.result.split(',')[1] }; sendNow(); };
+      reader.readAsDataURL(f);
+    } else { sendNow(); }
+  }
+function updateOfflineBar() {
+    const q = JSON.parse(localStorage.getItem('ATS_OFFLINE_QUEUE') || '[]');
+    const bar = document.getElementById('offlineBar');
+    if (bar) {
+      bar.style.display = q.length > 0 ? 'flex' : 'none';
+      document.getElementById('offlineCount').textContent = q.length;
+    }
+  }
+
+  function syncOfflineQueue() {
+    const q = JSON.parse(localStorage.getItem('ATS_OFFLINE_QUEUE') || '[]');
+    if (!q.length) return;
+    if (!navigator.onLine) { alert('لا يوجد اتصال بالإنترنت حالياً.'); return; }
+    setLoading(true, 'جاري مزامنة ' + q.length + ' طلب/طلبات مع Google Sheets...');
+    const item = q[0];
+    const onDone = (ok) => {
+      setLoading(false);
+      if (ok) {
+        q.shift();
+        localStorage.setItem('ATS_OFFLINE_QUEUE', JSON.stringify(q));
+        updateOfflineBar();
+        if (q.length > 0) syncOfflineQueue();
+        else showMsg('تمت مزامنة جميع الطلبات المحفوظة محلياً مع Google Sheets بنجاح!', true);
+      } else {
+        showMsg('تعذرت المزامنة حالياً، حاول مرة أخرى عند استقرار الإنترنت.', false);
+      }
+    };
+    if (typeof google !== 'undefined' && google.script) {
+      google.script.run.withSuccessHandler(r => onDone(r && r.success)).withFailureHandler(() => onDone(false)).submitApplication(item);
+    } else {
+      fetch('PUT_YOUR_WEB_APP_URL_HERE', { method: 'POST', body: JSON.stringify(item) })
+        .then(r => r.json()).then(r => onDone(r && r.success)).catch(() => onDone(false));
+    }
+  }
+
+  window.addEventListener('online', () => { updateOfflineBar(); syncOfflineQueue(); });
+ function loadCachedOpenReqs() {
+    const sel = document.getElementById('appReqId');
+    const cached = JSON.parse(localStorage.getItem('ATS_OPEN_REQS') || '[]');
+    if (cached.length > 0) {
+      sel.innerHTML = cached.map(r => `<option value="${r.Req_ID}">${r.Title} — ${r.Entity}</option>`).join('') +
+        `<option value="OFFLINE-GENERAL">تقديم عام (تحديد الوظيفة لاحقاً عند المزامنة)</option>`;
+    } else {
+      sel.innerHTML = `<option value="OFFLINE-GENERAL">تقديم عام (بدون إنترنت — تُحدد الوظيفة لاحقاً)</option>`;
+    }
+  }
+
+  window.onload = function() {
+    updateOfflineBar();
+    if (typeof google !== 'undefined' && google.script && navigator.onLine) {
+      initPortal();
+    } else {
+      loadCachedOpenReqs();
+      showPublicCareer();
+    }
+  };
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>

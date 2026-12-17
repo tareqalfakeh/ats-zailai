@@ -1,0 +1,11 @@
+{
+  "name": "نظام التوظيف — مجموعة عبده علي الزيلعي وشركاه",
+  "short_name": "ATS الزيلعي",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#043D24",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": []
+}
